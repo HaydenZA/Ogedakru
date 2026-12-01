@@ -1,0 +1,66 @@
+# Ogedakru configuration example - copy to ogedakru.toml and adjust.
+# Every capability is deny-by-default; grants here are the WHOLE allowlist.
+
+[provider]
+kind = "openai-compat"            # or "fake" for scripted runs
+# scripted = true                 # REQUIRED with kind = "fake": the scripted
+#                                 # provider replays a recorded model, so a
+#                                 # deployment refuses it unless the run
+#                                 # declares itself scripted
+base_url = "http://127.0.0.1:11434/v1"   # ollama; llama.cpp: http://host:8080/v1
+model = "qwen3:8b"
+# api_key_env = "MY_KEY"          # read from environment, never stored here
+# gate_keep_budget = 2000        # token-gated prefill: a TokenGate-capable server
+#                                 # skims the <state> span, keeping this many tokens
+
+# Named API servers - for when more than one server interacts with the harness.
+# Launch with --api NAME, or manage live in chat: /api /api add /api use /api remove
+[apis.ollama]
+kind = "openai-compat"
+base_url = "http://127.0.0.1:11434/v1"
+model = "qwen3:8b"
+# gate_keep_budget = 2000        # same per-server: only this server gets gated prefill
+
+# [apis.llamacpp]
+# kind = "openai-compat"
+# base_url = "http://gpu-box:4444/v1"
+# model = "minimax-m2.7:cloud"
+# api_key_env = "LLAMACPP_KEY"    # secrets are read from the environment, never stored
+
+[limits]
+max_turns = 25
+max_context_chars = 120000
+headroom = 0.25              # always-on reserve; floored at 0.10, cannot be disabled
+temperature = 0.7
+max_tokens = 4096
+
+[policy]
+default = "deny"                  # the zero-trust floor
+
+[grants]
+"tool:fs_read" = true
+"tool:fs_list" = true
+"tool:load_skill" = true
+"tool:list_skills" = true
+# "tool:fs_write" = false        # explicit deny beats any wildcard
+# "tool:shell" = false
+# "tool:delegate" = false
+
+[fs]
+read_roots = ["."]                # workspace only
+write_roots = []                  # no writes by default
+
+[exec]
+allowed = []                      # e.g. '^git (status|diff|log)$'
+
+[net]
+hosts = []
+
+[subagents]
+max_depth = 0                     # 0 = no delegation
+
+[plugins]
+paths = ["plugins"]               # extra plugin roots, relative to workspace
+
+[skills]
+paths = ["skills"]                # SKILL.md directories

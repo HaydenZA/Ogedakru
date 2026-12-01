@@ -1,0 +1,6 @@
+[plugin]
+name = "hello"
+version = "1.0.0"
+description = "Smallest possible Ogedakru plugin: one tool, zero capabilities"
+entry = "plugin.py"
+capabilities = []

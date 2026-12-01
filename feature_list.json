@@ -1,0 +1,60 @@
+{
+  "features": [
+    {
+      "id": "feat-001",
+      "name": "Agent harness scaffolding",
+      "description": "Give ogedakru an agent-facing harness: AGENTS.md with the real invariants, a feature tracker, a progress log, an init.sh verification entrypoint, and a session handoff template. An agent starting cold must be able to discover what the project is, how it is verified, and what is in progress from the repository alone.",
+      "dependencies": [],
+      "status": "done",
+      "evidence": "harness-creator validator: 20/100 -> 100/100 (25/25 checks); ./init.sh passes on the committed tree"
+    },
+    {
+      "id": "feat-002",
+      "name": "Refuse the fake provider in a production config",
+      "description": "config.py defaults provider_kind to 'fake' and nothing refuses it when a config is loaded for real use. The fake provider makes the model say whatever the script file wants, so a config that grants it silently disables the model. Add a guard that refuses the fake provider unless the config explicitly marks itself as a test/offline run, with a test that proves the refusal and the escape hatch.",
+      "dependencies": [],
+      "status": "done",
+      "evidence": "12 new tests (RED 7 failed / 5 passed, GREEN 12 passed); 9 mutations all caught at their own assertion; suite 281 -> 293 passed; the out-of-repo bridge suite (56 tests) unaffected"
+    },
+    {
+      "id": "feat-003",
+      "name": "Out-of-process plugin hosts",
+      "description": "Plugins run in-process, so the envelope gates what a plugin may CONTRIBUTE and policy gates what its tools may DO, but in-process code can still touch Python objects directly. Run plugins in a subprocess with capability FDs so the envelope is a real boundary rather than a convention. Documented as the v0.2 roadmap item in docs/SECURITY.md.",
+      "dependencies": [],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-004",
+      "name": "An external anchor for the audit hash chain",
+      "description": "The audit chain detects middle-record tampering, reordering and seq gaps, but a valid PREFIX verifies clean, so tail truncation is invisible. Add signed checkpoints (or another external anchor) so a truncated tail is detectable. Documented as the v0.2 roadmap item in docs/SECURITY.md.",
+      "dependencies": [],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-005",
+      "name": "Network isolation in the sandbox on macOS",
+      "description": "Linux can use netns/unshare for network isolation; macOS has no equivalent, so the sandbox handles network by policy only. Add a seatbelt-profile based network restriction for macOS so the sandbox is not silently weaker there than on Linux.",
+      "dependencies": [],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-006",
+      "name": "RLIMIT_AS tolerance for JIT runtimes",
+      "description": "security/sandbox.py sets RLIMIT_AS to a hard 1 GiB, which misbehaves with some JIT runtimes. Make the address-space limit configurable per deployment (tune or drop it) instead of a fixed constant that breaks a whole class of runtimes.",
+      "dependencies": [],
+      "status": "not-started",
+      "evidence": ""
+    },
+    {
+      "id": "feat-007",
+      "name": "Stronger signal for the improve-loop probe scoring",
+      "description": "The Harness-squared improve loop scores probes heuristically (completion, turns, tool churn). It is evidence, not proof, and a provider-controlled adversary could bias it. Improve the signal, and keep the --apply review in the loop until it is strong enough to adopt automatically.",
+      "dependencies": [],
+      "status": "not-started",
+      "evidence": ""
+    }
+  ]
+}
