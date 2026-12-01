@@ -1,0 +1,9 @@
+[plugin]
+name = "todo"
+version = "0.1.0"
+description = "Task tracking stored in session state"
+entry = "plugin.py"
+capabilities = [
+  "tool:todo_write",
+  "tool:todo_list",
+]

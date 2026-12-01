@@ -1,0 +1,10 @@
+[plugin]
+name = "auth"
+version = "0.1.0"
+description = "Named, host-bound credentials: the secret is resolved at call time, attached in-process, and never shown"
+entry = "plugin.py"
+capabilities = [
+  "tool:auth_status",
+  "tool:auth_call",
+  "net:*",
+]

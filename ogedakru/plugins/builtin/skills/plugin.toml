@@ -1,0 +1,9 @@
+[plugin]
+name = "skills"
+version = "0.1.0"
+description = "Loads SKILL.md skills and exposes them to the model on demand (progressive disclosure)"
+entry = "plugin.py"
+capabilities = [
+  "tool:list_skills",
+  "tool:load_skill",
+]

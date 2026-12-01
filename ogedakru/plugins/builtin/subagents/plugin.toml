@@ -1,0 +1,9 @@
+[plugin]
+name = "subagents"
+version = "0.1.0"
+description = "Delegate tasks to nested agent loops with isolated context (depth-limited)"
+entry = "plugin.py"
+capabilities = [
+  "tool:delegate",
+  "spawn:subagent",
+]

@@ -1,0 +1,11 @@
+[plugin]
+name = "core_tools"
+version = "0.1.0"
+description = "Filesystem and shell tools - every call policy-gated and sandboxed"
+entry = "plugin.py"
+capabilities = [
+  "tool:fs_read",
+  "tool:fs_write",
+  "tool:fs_list",
+  "tool:shell",
+]

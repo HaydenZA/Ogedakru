@@ -1,0 +1,10 @@
+[plugin]
+name = "memory"
+version = "0.2.0"
+description = "Long-term local memory: idf + semantic search, automatic episodic capture"
+entry = "plugin.py"
+capabilities = [
+  "tool:memory_save",
+  "tool:memory_search",
+  "hook:loop:end",
+]

@@ -1,0 +1,9 @@
+[plugin]
+name = "recall"
+version = "0.1.0"
+description = "Billion-context: search the full session archive - every token the harness has ever seen stays addressable"
+entry = "plugin.py"
+capabilities = [
+  "tool:recall_search",
+  "tool:recall_session",
+]
